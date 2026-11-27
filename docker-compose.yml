@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cinemind
+      POSTGRES_USER: cinemind
+      POSTGRES_PASSWORD: cinemind
+    ports:
+      - "5432:5432"
+    volumes:
+      - cinemind_postgres:/var/lib/postgresql/data
+
+volumes:
+  cinemind_postgres:
